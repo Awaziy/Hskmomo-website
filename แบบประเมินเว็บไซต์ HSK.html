@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แบบประเมินเว็บไซต์ HSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E8%AF%84&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly academic form in clear Thai
+   IDEA: an HSK exam answer sheet: fill-in bubbles and a cinnabar seal
+   PICTURE: the form itself; bubbles fill red like a marked answer sheet
+   COLOUR and TYPE: cinnabar band, paper white, ink; Prompt + IBM Plex Sans Thai, 评 in Noto Serif SC
+   LAYOUT: one calm column with a sticky live-score bar; admin is a wider report */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f6,#141113);--card:light-dark(#fff,#1d191b);--ink:light-dark(#1f1a1c,#f2ece8);--mute:light-dark(#675f63,#aba1a5);--line:light-dark(#e8e1dd,#342d30);--line2:light-dark(#cdc4bf,#4d4448);--red:light-dark(#c21f2a,#ec5058);--band:light-dark(#b81c27,#7a1219);--tint:light-dark(#fbeceb,#2d1a1d);--head:light-dark(#f6f2ef,#231e20);--gold:#e3ad3a;--paper:#fff7ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,legend,.big,.kv{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);margin:0}.ib{display:inline-block}h2,legend{font-size:22px;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}body.wide .wrap{max-width:1120px}
+.top{background:var(--band);color:var(--paper)}.top.tabbed{padding-bottom:0}
+.hd{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.kick,.lede{margin:0;opacity:.9}.kick{font-size:13px;margin-bottom:8px}.lede{margin-top:12px}
+.seal{flex:none;width:clamp(76px,12vw,104px);aspect-ratio:1;background:var(--paper);border-radius:14px;padding:6px;transform:rotate(-6deg);box-shadow:0 10px 24px rgb(0 0 0/.25)}
+.seal span{display:grid;place-items:center;height:100%;border:3px solid #b81c27;border-radius:9px;color:#b81c27;font:900 clamp(40px,7vw,58px)/1 "Noto Serif SC",serif}
+.tabs{display:flex;gap:4px;margin-top:28px}
+.tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px 12px 0 0;color:var(--paper);text-decoration:none;font-weight:500}
+.tabs a[aria-current=true]{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+fieldset{border:0;margin:0 0 32px;padding:0}legend{padding:0;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.t{display:grid;gap:6px;font-weight:500}
+input[type=text],input[type=email],input[type=search],textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical}.err{border-color:var(--red)!important;background:var(--tint)!important}
+.muted,.scale,.priv{color:var(--mute);font-size:13px}.scale{margin:-6px 0 12px}.priv{margin:14px 0 0}
+.note{margin:0 0 20px;padding:12px 16px;border-radius:12px;background:var(--tint);font-weight:500}.note.warn{color:var(--red)}
+.items{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}.it.miss{background:var(--tint)}.it.miss .n{border-color:var(--red);color:var(--red)}
+.q{margin:0;display:flex;gap:12px;align-items:center;font-weight:500}
+.n{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font:600 13px Prompt,sans-serif;color:var(--mute)}
+.it.on .n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bub{display:grid;grid-template-columns:repeat(5,64px);gap:2px}
+.b{position:relative;display:grid;justify-items:center;gap:4px;cursor:pointer;padding-top:2px}
+.b input{position:absolute;top:2px;left:50%;width:44px;height:44px;margin:0 0 0 -22px;opacity:0;cursor:pointer}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:600 16px Prompt,sans-serif;color:var(--mute);background:var(--card);transition:background .15s,border-color .15s,transform .15s}
+.b:hover .dot{border-color:var(--red);color:var(--red)}
+.b input:checked+.dot{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.08)}
+.b input:focus-visible+.dot{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.b small{font-size:13px;line-height:1.2;color:var(--mute);text-align:center}
+.bar{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px 12px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.14)}
+.live{flex:1 1 200px;display:flex;align-items:center;gap:12px}
+#lvAvg{font:600 22px Prompt,sans-serif;color:var(--red);min-width:3.2ch}.live span{display:grid;font-size:13px;line-height:1.35}.live b{font-weight:600;font-size:16px}
+.prog{order:3;flex-basis:100%;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.btn{font:600 16px Prompt,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(28px,5vw,48px) clamp(18px,4vw,40px)}
+.stamp{display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;border:4px double var(--red);color:var(--red);font:600 16px Prompt,sans-serif;transform:rotate(-10deg);animation:st .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes st{from{transform:rotate(-10deg) scale(1.8);opacity:0}}
+.big{font-size:56px;line-height:1;color:var(--red);margin:18px 0 6px}
+.dl{list-style:none;margin:24px auto;padding:0;max-width:520px;text-align:left}
+.dl li,.sc li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.dl b,.sc b{font-family:Prompt,sans-serif;color:var(--red)}
+.ahead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.kpi small{display:block;font-size:13px;color:var(--mute)}
+.kv{font-size:clamp(28px,4vw,40px);display:block;margin-top:4px}
+.find{margin:18px 0 24px}.find b{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:0 0 10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+th{border-top:0;background:var(--head);font-size:13px;font-weight:500;color:var(--mute)}
+.r{text-align:right;white-space:nowrap}.c{text-align:center}.nw{white-space:nowrap}.em{overflow-wrap:anywhere}
+.mb{display:block;height:5px;min-width:56px;margin-top:5px;border-radius:3px;background:var(--line)}.mb i{display:block;height:100%;border-radius:3px;background:var(--red)}
+.lv{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap;background:var(--line)}
+.lv.k5{background:var(--red);color:#fff}.lv.k4{background:var(--tint);color:var(--red)}.lv.k3{background:color-mix(in srgb,var(--gold) 35%,var(--card))}
+.dist{display:flex;height:10px;min-width:120px;border-radius:5px;overflow:hidden;background:var(--line)}.dist i{display:block;height:100%}
+.d5{background:var(--red)}.d4{background:color-mix(in srgb,var(--red) 60%,var(--card))}.d3{background:color-mix(in srgb,var(--red) 30%,var(--card))}.d2{background:var(--gold)}.d1{background:var(--mute)}
+.dn{display:block;margin-top:4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.tot td{font-weight:600;background:var(--head)}
+h2.sub{margin:36px 0 12px}
+.rbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}.rbar input{max-width:360px}
+.act{text-align:right;white-space:nowrap}
+.lnk{font:inherit;font-weight:500;min-height:44px;padding:0 10px;border:0;background:none;color:var(--red);cursor:pointer}.lnk.del{color:var(--mute)}.lnk.del[data-arm]{color:var(--red);font-weight:600}
+.det td{background:var(--head)}.sc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.cmt{margin:12px 0 0;white-space:pre-wrap}
+.help{margin-top:28px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}.help summary{cursor:pointer;font-weight:600;min-height:28px}.help p{margin:10px 0 0}
+@media(max-width:700px){.it{grid-template-columns:minmax(0,1fr)}.bub{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.seal{width:64px}.seal span{font-size:36px}.tabs a{padding:0 14px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr+tr{border-top:1px solid var(--line)}
+.stack tr.det td,.stack td.full{padding-inline-start:14px}.stack tr.det td::before,.stack td.full::before{display:none}.act{text-align:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band top" id="top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <p class="kick">เว็บไซต์เรียนภาษาจีนและเตรียมสอบ HSK</p>
+        <h1><span class="ib">แบบประเมินความพึงพอใจ</span> <span class="ib">การใช้งานเว็บไซต์</span></h1>
+        <p class="lede">10 ข้อ ใช้เวลาประมาณ 2 นาที ระบบคำนวณคะแนนให้อัตโนมัติ</p>
+      </div>
+      <div class="seal" aria-hidden="true"><span>评</span></div>
+    </div>
+    <nav class="tabs" id="tabs" hidden aria-label="มุมมอง"><a href="#form" aria-current="true">แบบประเมิน</a><a href="#admin" aria-current="false">หลังบ้าน</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="band" id="vForm">
+  <div class="wrap">
+    <p class="note" id="note" hidden></p>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>ข้อมูลผู้ตอบ</legend>
+        <div class="two">
+          <label class="t">ชื่อ-นามสกุล *<input type="text" id="nm" autocomplete="name" maxlength="80"></label>
+          <label class="t">อีเมล *<input type="email" id="em" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>ระดับความพึงพอใจ</legend>
+        <p class="scale">5 = มากที่สุด · 4 = มาก · 3 = ปานกลาง · 2 = น้อย · 1 = น้อยที่สุด</p>
+        <ol class="items" id="items"></ol>
+      </fieldset>
+      <fieldset>
+        <legend>ข้อเสนอแนะเพิ่มเติม</legend>
+        <label class="t"><span class="muted">ไม่บังคับ</span><textarea id="cm" rows="4" maxlength="1000"></textarea></label>
+        <p class="priv">ชื่อและอีเมลของคุณจะเห็นได้เฉพาะผู้ดูแลแบบประเมินเท่านั้น</p>
+      </fieldset>
+      <div class="bar">
+        <div class="live"><b id="lvAvg">–</b><span><b id="lvLv">ยังไม่ได้ให้คะแนน</b><span id="lvCnt">ตอบแล้ว 0/10 ข้อ</span></span></div>
+        <button class="btn" id="sb" type="submit" disabled>กำลังเชื่อมต่อ…</button>
+        <div class="prog"><i id="pg"></i></div>
+      </div>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="stamp">ส่งแล้ว</div>
+      <h2 style="margin-top:18px">ขอบคุณ <span id="dName"></span></h2>
+      <div class="big" id="dAvg">–</div>
+      <div><span class="lv k5" id="dLv"></span></div>
+      <p class="muted" id="dWhen"></p>
+      <ol class="dl" id="dList"></ol>
+      <button class="btn ghost" id="edit" type="button">แก้ไขคำตอบ</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vAdmin" hidden>
+  <div class="wrap">
+    <div class="ahead">
+      <h2>สรุปผลการประเมิน</h2>
+      <div class="acts"><button class="btn" id="dlb" type="button" hidden>ดาวน์โหลด CSV</button><button class="btn ghost" id="cp" type="button">คัดลอก CSV</button></div>
+    </div>
+    <p class="note" id="aMsg" hidden></p>
+    <div class="kpis">
+      <div class="kpi"><small>จำนวนผู้ตอบ</small><span class="kv" id="kN">0</span></div>
+      <div class="kpi"><small>ค่าเฉลี่ยรวม (x̄)</small><span class="kv" id="kM">–</span></div>
+      <div class="kpi"><small>ส่วนเบี่ยงเบนมาตรฐาน (S.D.)</small><span class="kv" id="kS">–</span></div>
+      <div class="kpi"><small>ระดับความพึงพอใจ</small><span class="kv" id="kL">–</span></div>
+    </div>
+    <p class="muted" id="aEmpty" style="margin-top:20px">ยังไม่มีผู้ตอบแบบประเมิน เมื่อมีคนส่งคำตอบ ผลจะคำนวณและแสดงที่นี่ทันที</p>
+    <div id="aBody" hidden>
+      <p class="find" id="find"></p>
+      <p class="legend"><span><i class="d5"></i>5</span><span><i class="d4"></i>4</span><span><i class="d3"></i>3</span><span><i class="d2"></i>2</span><span><i class="d1"></i>1</span><span>เกณฑ์: 4.51–5.00 มากที่สุด · 3.51–4.50 มาก · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 น้อยที่สุด</span></p>
+      <div class="tw"><table class="stack" id="tItems"><thead><tr><th class="c">ข้อ</th><th>รายการประเมิน</th><th class="r">x̄</th><th class="r">S.D.</th><th>ระดับ</th><th>การกระจายคะแนน</th></tr></thead><tbody></tbody></table></div>
+      <h2 class="sub">รายชื่อผู้ตอบ</h2>
+      <div class="rbar"><input type="search" id="qs" placeholder="ค้นหาชื่อหรืออีเมล" aria-label="ค้นหาชื่อหรืออีเมล"><span class="muted" id="rCount"></span></div>
+      <div class="tw"><table class="stack" id="tResp"><thead><tr><th>วันที่ส่ง</th><th>ชื่อ-นามสกุล</th><th>อีเมล</th><th class="r">เฉลี่ย</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <details class="help"><summary>วิธีแชร์ให้ผู้ตอบส่งคำตอบได้</summary>
+      <p>กด Share ของหน้านี้ แล้วให้สิทธิ์ผู้ตอบเป็น Contributor ผู้ตอบต้องลงชื่อเข้าใช้ Claude และอยู่ในองค์กรเดียวกับคุณ ผู้ที่ได้สิทธิ์ Viewer หรือคนนอกองค์กรจะเห็นแบบฟอร์มแต่ส่งคำตอบไม่ได้</p>
+      <p>ผลสรุปและรายชื่อในหน้านี้เห็นได้เฉพาะคุณและผู้ที่มีสิทธิ์ Editor แต่ละคนส่งได้หนึ่งคำตอบและกลับมาแก้ไขของตัวเองได้</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const Q=["ความสวยงามของเว็บไซต์","ความสะดวกในการใช้งาน","การจัดหมวดหมู่เนื้อหา","ความถูกต้องของเนื้อหา","คำศัพท์และคำแปลภาษาไทย","ความสะดวกในการเข้าถึง","แบบฝึกหัดและข้อสอบ","ประโยชน์ในการเรียนรู้","ความพึงพอใจโดยรวม","ความต้องการใช้เตรียมสอบ HSK"];
+const SC={5:"มากที่สุด",4:"มาก",3:"ปานกลาง",2:"น้อย",1:"น้อยที่สุด"};
+const DRAFT="hsk-eval-draft",EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const sdv=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const fmt=n=>Number.isFinite(n)?n.toFixed(2):"–";
+const lvK=m=>{if(!Number.isFinite(m))return 0;const r=Math.round(m*100)/100;return r>=4.51?5:r>=3.51?4:r>=2.51?3:r>=1.51?2:1};
+const lvT=m=>{const k=lvK(m);return k?SC[k]:"–"};
+const okRec=r=>!!r&&Array.isArray(r.scores)&&r.scores.length===10&&r.scores.every(v=>Number.isInteger(v)&&v>=1&&v<=5);
+const thDate=s=>{const d=new Date(s);return isNaN(d)?"–":d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})};
+const f=$("f"),sb=$("sb"),note=$("note"),aMsg=$("aMsg");
+let db=null,user=null,dlc=null,uid=null,isAdmin=false,ready=false,existing=null,rows=[];
+const openIds=new Set();
+
+$("items").innerHTML=Q.map((q,i)=>`<li class="it" id="it${i}"><p class="q"><span class="n">${i+1}</span><span>${q}</span></p><div class="bub" role="radiogroup" aria-label="${q}">${[5,4,3,2,1].map(v=>`<label class="b"><input type="radio" name="q${i}" value="${v}"><span class="dot">${v}</span><small>${SC[v]}</small></label>`).join("")}</div></li>`).join("");
+
+const scores=()=>Q.map((_,i)=>{const el=f.querySelector(`input[name="q${i}"]:checked`);return el?+el.value:null});
+function live(){const s=scores(),got=s.filter(v=>v!=null),m=mean(got);
+  $("lvAvg").textContent=fmt(m);$("lvLv").textContent=got.length?"ระดับ"+lvT(m):"ยังไม่ได้ให้คะแนน";
+  $("lvCnt").textContent=`ตอบแล้ว ${got.length}/10 ข้อ`;$("pg").style.width=got.length*10+"%";
+  s.forEach((v,i)=>{const li=$("it"+i);li.classList.toggle("on",v!=null);if(v!=null)li.classList.remove("miss")})}
+function fill(r){if(!r)return;$("nm").value=r.name||"";$("em").value=r.email||"";$("cm").value=r.comment||"";
+  f.querySelectorAll("input[type=radio]").forEach(el=>el.checked=false);
+  (Array.isArray(r.scores)?r.scores:[]).forEach((v,i)=>{const el=f.querySelector(`input[name="q${i}"][value="${Number(v)}"]`);if(el)el.checked=true});live()}
+function saveDraft(){try{localStorage.setItem(DRAFT,JSON.stringify({name:$("nm").value,email:$("em").value,comment:$("cm").value,scores:scores()}))}catch(_){}}
+function say(el,msg,warn){el.textContent=msg||"";el.hidden=!msg;el.classList.toggle("warn",!!warn)}
+function lock(msg){ready=false;sb.disabled=true;sb.textContent="ส่งแบบประเมิน";say(note,msg,true)}
+async function put(ref,data){try{return await ref.set(data)}catch(e){if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,500+Math.random()*900));return ref.set(data)}throw e}}
+
+f.addEventListener("change",()=>{live();saveDraft()});
+f.addEventListener("input",e=>{if(e.target.matches("#nm,#em,#cm")){e.target.classList.remove("err");saveDraft()}});
+f.addEventListener("submit",async e=>{e.preventDefault();
+  const name=$("nm").value.trim(),email=$("em").value.trim(),comment=$("cm").value.trim(),s=scores();
+  const miss=s.map((v,i)=>v==null?i+1:0).filter(Boolean),probs=[];
+  $("nm").classList.toggle("err",!name);$("em").classList.toggle("err",!EMAIL.test(email));
+  s.forEach((v,i)=>$("it"+i).classList.toggle("miss",v==null));
+  if(!name)probs.push("ชื่อ-นามสกุล");if(!EMAIL.test(email))probs.push("อีเมลที่ถูกต้อง");if(miss.length)probs.push("คะแนนข้อ "+miss.join(", "));
+  if(probs.length){say(note,"ยังขาด: "+probs.join(" · "),true);const t=!name?$("nm"):!EMAIL.test(email)?$("em"):$("it"+(miss[0]-1));
+    t.scrollIntoView({behavior:"smooth",block:"center"});if(t.tagName==="INPUT")t.focus({preventScroll:true});return}
+  if(!ready||!db||!uid){say(note,"ยังส่งไม่ได้ในขณะนี้ กรุณารอสักครู่แล้วลองอีกครั้ง",true);return}
+  sb.disabled=true;sb.textContent="กำลังส่ง…";
+  const now=new Date().toISOString();
+  const rec={name,email,comment,scores:s,avg:Math.round(mean(s)*100)/100,submittedAt:(existing&&existing.submittedAt)||now,updatedAt:now};
+  try{await put(db.doc("responses/"+uid),rec);existing=rec;try{localStorage.removeItem(DRAFT)}catch(_){}say(note,"");showDone(rec)}
+  catch(err){const c=err&&err.code;
+    if(c==="invalid_argument")lock("บัญชีนี้มีสิทธิ์ดูอย่างเดียว จึงส่งแบบประเมินไม่ได้ ขอให้ผู้ดูแลแชร์ลิงก์ให้คุณในสิทธิ์ Contributor");
+    else if(c==="revoked")lock("ไม่สามารถบันทึกคำตอบจากหน้านี้ได้แล้ว กรุณาเปิดลิงก์อีกครั้ง");
+    else if(c==="quota_exceeded")say(note,"พื้นที่เก็บคำตอบเต็มแล้ว กรุณาแจ้งผู้ดูแลแบบประเมิน",true);
+    else say(note,"ส่งไม่สำเร็จ กรุณาลองอีกครั้ง",true)}
+  finally{if(ready){sb.disabled=false;sb.textContent=existing?"บันทึกการแก้ไข":"ส่งแบบประเมิน"}}
+});
+
+function showDone(r){const m=mean(r.scores);f.hidden=true;$("done").hidden=false;
+  $("dName").textContent=r.name||"";$("dAvg").textContent=fmt(m);$("dLv").textContent="ระดับ"+lvT(m);
+  $("dWhen").textContent="คะแนนเฉลี่ยของคุณ · บันทึกเมื่อ "+thDate(r.updatedAt);
+  $("dList").innerHTML=Q.map((q,i)=>`<li><span>${i+1}. ${q}</span><b>${r.scores[i]}</b></li>`).join("");
+  $("top").scrollIntoView({behavior:"smooth"})}
+$("edit").addEventListener("click",()=>{fill(existing);$("done").hidden=true;f.hidden=false;if(ready){sb.disabled=false;sb.textContent="บันทึกการแก้ไข"}});
+
+function route(){const a=isAdmin&&location.hash==="#admin";$("vForm").hidden=a;$("vAdmin").hidden=!a;document.body.classList.toggle("wide",a);
+  document.querySelectorAll("#tabs a").forEach(t=>t.setAttribute("aria-current",String((t.getAttribute("href")==="#admin")===a)))}
+addEventListener("hashchange",route);
+
+function dist(c,n){return `<div class="dist" aria-hidden="true">${c.map((x,j)=>x?`<i class="d${5-j}" style="width:${(x/n*100).toFixed(1)}%"></i>`:"").join("")}</div><span class="dn">${c.map((x,j)=>`${5-j}:${x}`).join(" · ")}</span>`}
+function renderAdmin(){
+  const ok=rows.filter(okRec),n=ok.length,all=ok.flatMap(r=>r.scores),M=mean(all);
+  $("kN").textContent=n;$("kM").textContent=fmt(M);$("kS").textContent=n?fmt(sdv(all)):"–";$("kL").textContent=n?lvT(M):"–";
+  $("aEmpty").hidden=rows.length>0;$("aBody").hidden=rows.length===0;
+  const st=Q.map((q,i)=>{const v=ok.map(r=>r.scores[i]);return{q,i,m:mean(v),s:sdv(v),c:[5,4,3,2,1].map(k=>v.filter(x=>x===k).length)}});
+  $("tItems").tBodies[0].innerHTML=st.map(o=>`<tr><td class="c">${o.i+1}</td><td>${o.q}</td><td class="r"><b>${fmt(o.m)}</b><span class="mb"><i style="width:${Number.isFinite(o.m)?(o.m/5*100).toFixed(1):0}%"></i></span></td><td class="r">${n?fmt(o.s):"–"}</td><td><span class="lv k${lvK(o.m)}">${lvT(o.m)}</span></td><td>${n?dist(o.c,n):"–"}</td></tr>`).join("")
+    +`<tr class="tot"><td></td><td>รวม</td><td class="r">${fmt(M)}</td><td class="r">${n?fmt(sdv(all)):"–"}</td><td><span class="lv k${lvK(M)}">${lvT(M)}</span></td><td></td></tr>`;
+  if(n){const ms=st.map(o=>Math.round(o.m*100)),mx=Math.max(...ms),mn=Math.min(...ms),pick=v=>st.filter((o,i)=>ms[i]===v).map(o=>o.q).join(", ");
+    $("find").innerHTML=mx===mn?`ทุกด้านได้ค่าเฉลี่ยเท่ากัน (${fmt(mx/100)})`:`ด้านที่ได้คะแนนสูงสุด: <b>${pick(mx)}</b> (${fmt(mx/100)}) · ต่ำสุด: <b>${pick(mn)}</b> (${fmt(mn/100)})`}else $("find").textContent="";
+  renderResp()}
+function renderResp(){
+  const q=$("qs").value.trim().toLowerCase();
+  const list=[...rows].sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))).filter(r=>!q||String(r.name||"").toLowerCase().includes(q)||String(r.email||"").toLowerCase().includes(q));
+  $("rCount").textContent=q?`พบ ${list.length} จาก ${rows.length} คน`:`ทั้งหมด ${rows.length} คน`;
+  $("tResp").tBodies[0].innerHTML=list.length?list.map(r=>{const v=okRec(r),o=openIds.has(r.id);
+    return `<tr data-id="${esc(r.id)}"><td class="nw">${esc(thDate(r.updatedAt||r.submittedAt))}</td><td>${esc(r.name)}</td><td class="em">${esc(r.email)}</td><td class="r"><b>${v?fmt(mean(r.scores)):"–"}</b></td><td class="act"><button type="button" class="lnk" data-a="v" aria-expanded="${o}">${o?"ซ่อน":"ดูคำตอบ"}</button><button type="button" class="lnk del" data-a="d">ลบ</button></td></tr>`
+      +(o?`<tr class="det"><td colspan="5" data-l=""><ol class="sc">${Q.map((qq,i)=>`<li><span>${i+1}. ${qq}</span><b>${v?r.scores[i]:"–"}</b></li>`).join("")}</ol>${r.comment?`<p class="cmt"><b>ข้อเสนอแนะ:</b> ${esc(r.comment)}</p>`:""}</td></tr>`:"")}).join("")
+    :`<tr><td colspan="5" class="muted full" data-l="">ไม่พบผู้ตอบที่ตรงกับคำค้น</td></tr>`}
+$("qs").addEventListener("input",renderResp);
+$("tResp").addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest("tr").dataset.id;
+  if(b.dataset.a==="v"){openIds.has(id)?openIds.delete(id):openIds.add(id);renderResp();return}
+  if(!b.dataset.arm){b.dataset.arm="1";b.textContent="ยืนยันลบ?";setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.arm;b.textContent="ลบ"}},3500);return}
+  b.disabled=true;b.textContent="กำลังลบ…";
+  try{await db.doc("responses/"+id).delete();openIds.delete(id)}
+  catch(err){say(aMsg,"ลบไม่สำเร็จ ("+((err&&err.code)||"error")+")",true);b.disabled=false;b.textContent="ลบ";delete b.dataset.arm}});
+
+function csvText(){
+  const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+  const head=["ลำดับ","วันที่ส่ง","ชื่อ-นามสกุล","อีเมล",...Q.map((q,i)=>`${i+1}. ${q}`),"ค่าเฉลี่ย","ระดับ","ข้อเสนอแนะ"];
+  const list=rows.filter(okRec).sort((a,b)=>String(a.submittedAt||"").localeCompare(String(b.submittedAt||"")));
+  return [head,...list.map((r,i)=>{const m=mean(r.scores);return [i+1,thDate(r.submittedAt),r.name,r.email,...r.scores,fmt(m),lvT(m),r.comment]})].map(row=>row.map(cell).join(",")).join("\r\n")}
+$("dlb").addEventListener("click",async()=>{if(!rows.length){say(aMsg,"ยังไม่มีข้อมูลให้ดาวน์โหลด");return}
+  try{await dlc.save({filename:`hsk-website-evaluation-${new Date().toISOString().slice(0,10)}.csv`,data:"﻿"+csvText()});say(aMsg,"ดาวน์โหลดไฟล์ CSV แล้ว")}
+  catch(err){const c=err&&err.code;if(c==="declined")return;
+    say(aMsg,c==="host_unavailable"?"แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้านี้ในเบราว์เซอร์บนคอมพิวเตอร์ หรือใช้ปุ่มคัดลอก CSV แทน":c==="rate_limited"?"มีหน้าต่างดาวน์โหลดเปิดอยู่แล้ว รอสักครู่แล้วลองใหม่":"ดาวน์โหลดไม่สำเร็จ ลองใช้ปุ่มคัดลอก CSV แทน",true)}});
+$("cp").addEventListener("click",async()=>{if(!rows.length){say(aMsg,"ยังไม่มีข้อมูลให้คัดลอก");return}
+  try{await navigator.clipboard.writeText(csvText());say(aMsg,"คัดลอกแล้ว วางใน Excel หรือ Google Sheets ได้เลย")}catch(_){say(aMsg,"คัดลอกไม่สำเร็จในเบราว์เซอร์นี้",true)}});
+
+function startAdmin(){
+  if(!db){say(aMsg,"ฐานข้อมูลยังไม่พร้อมในมุมมองนี้",true);return}
+  let loaded=false;say(aMsg,"กำลังโหลดคำตอบ…");
+  const t=setTimeout(()=>{if(!loaded)say(aMsg,"ยังเชื่อมต่อฐานข้อมูลไม่ได้ ข้อมูลที่เห็นอาจยังไม่เป็นปัจจุบัน",true)},10000);
+  db.collection("responses").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache&&!loaded){loaded=true;clearTimeout(t);say(aMsg,"")}
+    rows=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));renderAdmin()},
+    err=>{loaded=true;clearTimeout(t);say(aMsg,"โหลดคำตอบไม่สำเร็จ ("+((err&&err.code)||"error")+")",true)})}
+
+async function init(){
+  if(!(window.claude&&typeof window.claude.use==="function"))await new Promise(r=>setTimeout(r,1500));
+  if(!(window.claude&&typeof window.claude.use==="function")){lock("หน้านี้บันทึกคำตอบไม่ได้ในมุมมองนี้ กรุณาเปิดลิงก์แบบประเมินบน claude.ai");return}
+  const safe=p=>Promise.resolve(p).catch(()=>null);
+  [db,user,dlc]=await Promise.all([safe(claude.use("db")),safe(claude.use("user")),safe(claude.use("downloads"))]);
+  let cw=null;
+  if(user){uid=await safe(user.id());isAdmin=!!(await safe(user.canEdit()));cw=await safe(user.can("data.write"))}
+  if(dlc)$("dlb").hidden=false;
+  if(isAdmin){$("tabs").hidden=false;$("top").classList.add("tabbed");startAdmin();route()}
+  if(!db||!uid){lock("ยังส่งคำตอบไม่ได้ กรุณาลงชื่อเข้าใช้ Claude แล้วเปิดลิงก์นี้อีกครั้ง");return}
+  if(cw===false){lock("บัญชีของคุณมีสิทธิ์ดูอย่างเดียว จึงยังส่งแบบประเมินไม่ได้ ขอให้ผู้ดูแลแชร์ลิงก์ให้คุณในสิทธิ์ Contributor");return}
+  ready=true;sb.disabled=false;sb.textContent="ส่งแบบประเมิน";
+  try{const s=await db.doc("responses/"+uid).get();
+    if(s.exists){existing=s.data();if(okRec(existing))showDone(existing);else fill(existing);sb.textContent="บันทึกการแก้ไข"}}catch(_){}
+}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d)fill(d)}catch(_){}
+live();
+init();
+}
+</script>
+</body>
+</html>
